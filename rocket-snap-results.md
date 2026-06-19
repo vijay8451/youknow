@@ -129,6 +129,73 @@ Only if the user asks to email the report:
 2. Send plain-text summary to the address they give (default: user's Red Hat email if known from context).
 3. Confirm send with subject and recipient.
 
+**Subject (ASCII only — use hyphen `-`, never em dash):**
+- Single snap: `Rocket Team: Snap {version} - TFA primary analysis with AI`
+- Comparison: `Rocket Team: Snap {new} vs {old} - TFA primary analysis with AI`
+
+**Body format:** use the structured plain-text template below (NOT markdown pipe tables, NOT box-border ASCII tables, NOT `=== SECTION ===` one-line headers). Use 80-char `=` dividers, per-stack subsections, and priority investigation blocks.
+
+```
+Hi,
+
+Here are the Rocket team test results for stream snap {version} rhel9, from Jenkins completion emails ({date range}).
+
+================================================================================
+SUMMARY
+================================================================================
+
+Stacks found: IPv4 component, IPv6 component, Dualstack component, IPv4 misc, IPv6 misc
+Approx. total failures: {total}
+
+Highest-failure areas:
+1. {component} — {N} failures ({pass}% pass)
+2. ...
+
+================================================================================
+IPv4 COMPONENT-TRIGGER ({date})
+================================================================================
+
+Audited Components:
+Component                    Total  Passed  Failed  Passed%
+...
+
+NonAudited Components:
+Component                    Total  Passed  Failed  Passed%
+...
+
+IPv4 component failures: {N}
+ReportPortal launch: {url}
+
+(repeat same pattern for IPv6 component, dualstack, IPv4 misc, IPv6 misc)
+
+================================================================================
+FAILURE TOTALS BY STACK
+================================================================================
+
+IPv4 component:    {N}
+IPv6 component:   {N}
+Dualstack:          {N}
+IPv4 misc:         {N}
+IPv6 misc:         {N}
+-------------------------
+TOTAL:            {N}
+
+================================================================================
+WHERE TO INVESTIGATE FAILURES
+================================================================================
+
+Priority 1 — {component} ({N} failures, {pass}% pass):
+ReportPortal: {url}
+Jenkins: {url}
+
+(repeat for top 5 priorities)
+
+---
+Generated from Rocket team Jenkins mailbox results.
+```
+
+Sort component rows alphabetically within Audited / NonAudited subsections. For misc stacks, list all expected components including **not run** rows (`0  0  0  not run`). End each stack section with failure count + ReportPortal launch link from the email.
+
 ## Rules
 
 - Execute searches and fetches yourself; do not tell the user to check mailbox manually.
